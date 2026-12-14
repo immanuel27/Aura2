@@ -49,17 +49,20 @@ if (canvas) {
     const textureLoader = new THREE.TextureLoader();
     const basePath = '3D headset assets/';
 
-    const diffuseMap = textureLoader.load(basePath + 'texture_diffuse.png');
-    const normalMap = textureLoader.load(basePath + 'texture_normal.png');
-    const roughnessMap = textureLoader.load(basePath + 'texture_roughness.png');
-    const metallicMap = textureLoader.load(basePath + 'texture_metallic.png');
+    let headset = null;
+
+    // ─── Lazy-load the model: only fetch textures + OBJ when the section gets close ───
+    function loadHeadset() {
+    const diffuseMap = textureLoader.load(basePath + 'texture_diffuse.jpg');
+    const normalMap = textureLoader.load(basePath + 'texture_normal.jpg');
+    const roughnessMap = textureLoader.load(basePath + 'texture_roughness.jpg');
+    const metallicMap = textureLoader.load(basePath + 'texture_metallic.jpg');
 
     // Ensure correct color space
     diffuseMap.colorSpace = THREE.SRGBColorSpace;
 
     // ─── Load OBJ ──────────────────────────────────────────────────
     const objLoader = new OBJLoader();
-    let headset = null;
 
     objLoader.load(
         basePath + 'base.obj',
@@ -104,6 +107,20 @@ if (canvas) {
             console.error('Error loading 3D model:', error);
         }
     );
+    }
+
+    const section = document.getElementById('technology');
+    let isVisible = false;
+    let modelRequested = false;
+    new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible && !modelRequested) {
+                modelRequested = true;
+                loadHeadset();
+            }
+        });
+    }, { rootMargin: '400px 0px' }).observe(section);
 
     // ─── Environment Map (simple gradient for reflections) ─────────
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -138,7 +155,6 @@ if (canvas) {
     pmremGenerator.dispose();
 
     // ─── Scroll-Driven Rotation ────────────────────────────────────
-    const section = document.getElementById('technology');
     let currentRotationX = 0;
     let targetRotationX = 0;
     let currentRotationY = 0;
@@ -166,6 +182,17 @@ if (canvas) {
         const height = wrapper.clientHeight;
 
         camera.aspect = width / height;
+
+        // On portrait screens, pull the camera back so the whole headset fits the width,
+        // and lift the model into the upper part of the screen, clear of the text card
+        if (camera.aspect < 1) {
+            const offsetY = -0.35;
+            camera.position.set(0, offsetY, Math.min(2.8 / camera.aspect, 6.5));
+            camera.lookAt(0, offsetY, 0);
+        } else {
+            camera.position.set(0, 0.1, 2.8);
+            camera.lookAt(0, 0, 0);
+        }
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);
     }
@@ -176,6 +203,9 @@ if (canvas) {
     // ─── Animation Loop ────────────────────────────────────────────
     function animate() {
         requestAnimationFrame(animate);
+
+        // Skip rendering while the section is far off screen
+        if (!isVisible) return;
 
         updateScrollRotation();
 

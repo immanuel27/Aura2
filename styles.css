@@ -259,12 +259,14 @@ button {
 
 /* Hero Section */
 .hero {
+    --hero-bg: #d5d4d0; /* matches the studio backdrop in the hero video */
     min-height: 100vh;
+    min-height: 100svh;
     padding-top: 0;
     display: block;
     position: relative;
     overflow: hidden;
-    background-color: #fff;
+    background-color: var(--hero-bg);
 }
 
 .hero-content {
@@ -279,24 +281,48 @@ button {
     align-items: flex-start;
 }
 
-.hero-image-container {
+/* Hero video: plays twice, then the final-frame still fades in over it */
+.hero-media {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
+    inset: 0;
     z-index: 1;
-    margin-top: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
 }
 
-.hero-image {
-    width: auto;
-    height: 95vh;
-    object-fit: contain;
-    object-position: bottom center;
+.hero-media.is-ready {
+    opacity: 1;
+}
+
+/* Soft wash on the left so the headline stays readable over the video */
+.hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(213, 212, 208, 0.85) 0%, rgba(213, 212, 208, 0.4) 28%, rgba(213, 212, 208, 0) 50%);
+    pointer-events: none;
+}
+
+.hero-video,
+.hero-still,
+.hero-still img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    /* Nudge the framing so he sits a little right of the text */
+    object-position: 30% 35%;
+}
+
+.hero-still {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.hero-media.is-done .hero-still {
+    opacity: 1;
 }
 
 .scroll-indicator {
@@ -527,7 +553,14 @@ button {
     right: -20px;
     top: 50%;
     transform: translateY(-50%);
-    height: 100%;
+    width: 60%;
+    height: auto;
+    max-height: 100%;
+}
+
+/* Card with text on the left, image on the right: keep them from overlapping */
+.bento-split .bento-content {
+    max-width: 40%;
 }
 
 .bento-img-center-bottom {
@@ -839,7 +872,7 @@ button {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url('Assets/image15.png');
+    background-image: url('Assets/prefooter-painting.jpg');
     background-size: cover;
     background-position: bottom center;
     background-repeat: no-repeat;
@@ -1000,6 +1033,14 @@ button {
         transform: scale(1.05);
     }
 
+    .bento-split {
+        min-height: 560px;
+    }
+
+    .bento-split .bento-content {
+        max-width: none;
+    }
+
     .wild-grid {
         grid-template-columns: 1fr;
         max-width: 500px;
@@ -1029,12 +1070,24 @@ button {
         display: none;
     }
 
-    .hero-image-container {
-        margin-top: 0;
-    }
-
     .hero {
         padding-top: calc(var(--nav-height) + 40px);
+    }
+
+    /* Mobile: video fills the top of the screen (square crop centred on his face),
+       fading into the backdrop colour so the text below sits on a clean surface */
+    .hero-media {
+        bottom: auto;
+        height: 68svh;
+    }
+
+    .hero-media::after {
+        background: linear-gradient(180deg, rgba(213, 212, 208, 0) 60%, var(--hero-bg) 100%);
+    }
+
+    .hero-video,
+    .hero-still img {
+        object-position: center 20%;
     }
 
     .hero-content {
@@ -1051,6 +1104,56 @@ button {
 
     .elsewhere-section {
         height: 50vh; /* Reduce height of section six by 50% */
+    }
+
+    /* 3D headset section: model sits in the upper part of the screen (see headset3d.js),
+       feature text sits on a dark card along the bottom so it stays readable */
+    .scroll-step[data-step="1"],
+    .scroll-step[data-step="2"],
+    .scroll-step[data-step="3"] {
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0 20px 40px;
+    }
+
+    .feature-text {
+        width: 100%;
+        max-width: 420px;
+        padding: 20px 22px;
+        border-radius: 18px;
+        background: rgba(0, 0, 0, 0.72);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .feature-bottom .feature-number {
+        text-align: left;
+    }
+
+    .feature-number {
+        font-size: 2.2rem;
+    }
+
+    .feature-desc {
+        font-size: 0.95rem;
+    }
+
+    /* Connection headline: keep it inside the screen edges */
+    .connection-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .connection-content .massive-headline {
+        font-size: clamp(2.2rem, 10vw, 3rem);
+    }
+
+    /* "Look up." links: wrap onto two lines instead of running off screen */
+    .pre-footer-nav {
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        padding: 0 20px;
     }
 
     .elsewhere-content {

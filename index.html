@@ -51,8 +51,15 @@
                 <button class="btn-primary">Join Waitlist</button>
             </div>
         </div>
-        <div class="hero-image-container reveal-up delay-4">
-            <img src="Assets/hero header.png" alt="Aura Headset" class="hero-image">
+        <div class="hero-media" aria-hidden="true">
+            <!-- Plays twice on load, then the still of the final frame takes over (see script.js) -->
+            <video class="hero-video" muted playsinline preload="auto"
+                data-src-desktop="Assets/hero-video.mp4"
+                data-src-mobile="Assets/hero-video-mobile.mp4"></video>
+            <picture class="hero-still">
+                <source media="(max-width: 768px)" srcset="Assets/hero-still-mobile.jpg">
+                <img src="Assets/hero-still.jpg" alt="" loading="eager">
+            </picture>
         </div>
         <div class="scroll-indicator reveal-up delay-5">
             Scroll &darr;
@@ -93,7 +100,7 @@
                 <div class="scroll-step" data-step="3">
                     <div class="feature-text feature-bottom">
                         <div class="feature-number">03</div>
-                        <h3 class="feature-title">M3 Pro Neural Engine</h3>
+                        <h3 class="feature-title">K4 Pro Neural Chip</h3>
                         <p class="feature-desc">Custom silicon engineered for spatial computing. 12-trillion operations
                             per second — entirely on device, entirely private.</p>
                     </div>
@@ -114,13 +121,13 @@
 
             <div class="bento-grid">
                 <!-- Card 1 -->
-                <div class="bento-card reveal-up">
+                <div class="bento-card bento-split reveal-up">
                     <div class="bento-content">
-                        <h3>A window where there</h3>
+                        <h3>A window where there was a wall.</h3>
                         <p>Twin Micro-OLED panels delivering true blacks, infinite contrast, and color so accurate it's
                             been certified for cinema mastering.</p>
                     </div>
-                    <img src="Assets/hf_20260511_152128_e4b61bbe-54bd-4b3a-88b1-5a636a31e081 1.png" alt="Micro-OLED"
+                    <img src="Assets/hf_20260511_152128_e4b61bbe-54bd-4b3a-88b1-5a636a31e081 1.png" alt="Micro-OLED" loading="lazy" decoding="async"
                         class="bento-img bento-img-right">
                 </div>
 
@@ -130,7 +137,7 @@
                         <h3>K4 Pro Neural Chip</h3>
                         <p>Custom 3nm chip. 12 TOPS on-device.</p>
                     </div>
-                    <img src="Assets/制冷.jpeg" alt="K4 Chip" class="bento-img bento-img-center-bottom">
+                    <img src="Assets/制冷.jpeg" alt="K4 Chip" loading="lazy" decoding="async" class="bento-img bento-img-center-bottom">
                 </div>
 
                 <!-- Card 3 -->
@@ -139,7 +146,7 @@
                         <p class="card-label">Spatial Audio</p>
                         <h3>Hear the room. Not the device.</h3>
                     </div>
-                    <img src="Assets/hf_20260507_161831_96f8e0fa-bf4b-4aa0-9dca-fbf55429733b 1.png" alt="Spatial Audio"
+                    <img src="Assets/hf_20260507_161831_96f8e0fa-bf4b-4aa0-9dca-fbf55429733b 1.png" alt="Spatial Audio" loading="lazy" decoding="async"
                         class="bento-img bento-img-center-large">
                 </div>
 
@@ -149,7 +156,7 @@
                         <p class="card-label">Eye Tracking</p>
                         <h3>Look. Select. Done.</h3>
                     </div>
-                    <img src="Assets/hf_20260506_225524_44dc2745-2022-4434-872b-6b94171b8e69 2.png" alt="Eye Tracking"
+                    <img src="Assets/hf_20260506_225524_44dc2745-2022-4434-872b-6b94171b8e69 2.png" alt="Eye Tracking" loading="lazy" decoding="async"
                         class="bento-img bento-img-fill">
                 </div>
             </div>
@@ -159,8 +166,8 @@
     <!-- Section 4: Connection -->
     <section class="connection-section section-dark reveal-fade">
         <div class="connection-bg">
-            <img src="Assets/hf_20260511_150720_eaef3f0c-0ebd-44de-9c1a-1efa06ece2ef.png" alt="Living Room VR"
-                class="bg-image">
+            <img src="Assets/connection-living-room.jpg" alt="Living Room VR"
+                class="bg-image" loading="lazy" decoding="async">
             <div class="overlay"></div>
         </div>
         <div class="connection-content reveal-up delay-1">
@@ -181,8 +188,8 @@
 
             <div class="wild-grid">
                 <div class="wild-card reveal-up">
-                    <img src="Assets/hf_20260512_135940_da6d59db-1904-4373-9236-1dd827ce9cf2.png" alt="Gaming Man"
-                        class="wild-bg-img">
+                    <img src="Assets/wild-cinema.jpg" alt="Gaming Man"
+                        class="wild-bg-img" loading="lazy" decoding="async">
                     <div class="wild-overlay"></div>
                     <div class="wild-card-content">
                         <h3>The biggest screen you've owned.</h3>
@@ -190,8 +197,8 @@
                     </div>
                 </div>
                 <div class="wild-card reveal-up delay-1">
-                    <img src="Assets/hf_20260512_111020_8e59fc5c-fd90-4137-88fc-473c3247b13b.png" alt="Gaming Woman"
-                        class="wild-bg-img">
+                    <img src="Assets/wild-workspace.jpg" alt="Gaming Woman"
+                        class="wild-bg-img" loading="lazy" decoding="async">
                     <div class="wild-overlay"></div>
                     <div class="wild-card-content">
                         <h3>Six monitors. No desk.</h3>
@@ -199,8 +206,8 @@
                     </div>
                 </div>
                 <div class="wild-card reveal-up delay-2">
-                    <img src="Assets/hf_20260511_161710_48e3b3eb-371c-455a-8ce1-498bae0518d4.png" alt="Hand Adjusting"
-                        class="wild-bg-img">
+                    <img src="Assets/wild-calls.jpg" alt="Hand Adjusting"
+                        class="wild-bg-img" loading="lazy" decoding="async">
                     <div class="wild-overlay"></div>
                     <div class="wild-card-content">
                         <h3>Be where they actually are.</h3>
@@ -214,13 +221,13 @@
     <!-- Section 6: Elsewhere -->
     <section class="elsewhere-section section-dark reveal-fade">
         <div class="elsewhere-bg">
-            <video src="Assets/smiling girl video.mp4" class="bg-image particle-girl scroll-video" muted loop
-                playsinline></video>
+            <video src="Assets/elsewhere-video.mp4" poster="Assets/elsewhere-poster.jpg" preload="none"
+                class="bg-image particle-girl scroll-video" muted loop playsinline></video>
             <div class="elsewhere-overlay"></div>
         </div>
         <div class="container elsewhere-content">
             <div class="elsewhere-text reveal-up delay-1">
-                <h2 class="elsewhere-headline">Aura doesnt take you<br>elsewhere it brings<br>elsewhere to you</h2>
+                <h2 class="elsewhere-headline">Aura doesn’t take you<br>elsewhere. It brings<br>elsewhere to you.</h2>
                 <button class="btn-white mt-6">Get it now</button>
             </div>
         </div>
