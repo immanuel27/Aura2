@@ -190,7 +190,8 @@ if (canvas) {
             camera.position.set(0, offsetY, Math.min(2.8 / camera.aspect, 6.5));
             camera.lookAt(0, offsetY, 0);
         } else {
-            camera.position.set(0, 0.1, 2.8);
+            // Far enough back that the headset never touches the canvas edges as it tilts
+            camera.position.set(0, 0.1, 3.8);
             camera.lookAt(0, 0, 0);
         }
         camera.updateProjectionMatrix();
