@@ -434,10 +434,6 @@ button {
     font-weight: 300;
 }
 
-.feature-bottom .feature-number {
-    text-align: center;
-}
-
 .feature-title {
     font-size: 1.1rem;
     margin-bottom: 12px;
@@ -1125,10 +1121,6 @@ button {
         -webkit-backdrop-filter: blur(14px);
         backdrop-filter: blur(14px);
         border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .feature-bottom .feature-number {
-        text-align: left;
     }
 
     .feature-number {
