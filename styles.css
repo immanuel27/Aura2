@@ -362,6 +362,19 @@ button {
     margin: 0 auto;
 }
 
+/* Desktop: pull the 3D headset up so the gap under the headline is half what it was
+   (the gap is mostly empty canvas above the model, which scales with screen height) */
+@media (min-width: 769px) {
+    .scrolly-container {
+        margin-top: calc(-22px - 15vh);
+    }
+
+    .section-intro {
+        position: relative;
+        z-index: 3;
+    }
+}
+
 .sticky-image-wrapper {
     position: sticky;
     top: 0;
